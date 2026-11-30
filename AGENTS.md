@@ -1,0 +1,57 @@
+# Agent instructions: configure a fresh CachyOS + niri machine
+
+You are setting up a new machine for Artur to match his existing setup. Work through the steps
+below **in order**. Each step has a script in `steps/` that is idempotent (safe to re-run).
+Read each script before running it. Run `./setup.sh <step>` or the script directly.
+
+Ask the user for their password through a GUI prompt: use `pkexec` (already done in the scripts),
+never ask them to type a password into the chat.
+
+## Assumptions
+- OS: CachyOS installed with the **niri + Noctalia** edition (`cachyos-niri-noctalia`).
+- User shell: fish. Package helper: `paru` (for AUR, e.g. google-chrome).
+- Dotfiles live in a separate repo: `git@github.com:artur-sorokolit/dotfiles.git`
+  (HTTPS fallback before SSH works: `https://github.com/artur-sorokolit/dotfiles.git`).
+
+## Steps
+
+| # | Script | What it does | Needs user? |
+|---|--------|--------------|-------------|
+| 1 | `steps/01-packages.sh` | Installs kitty, matugen, JetBrainsMono Nerd font, git, google-chrome | password |
+| 2 | `steps/02-ssh.sh` | Creates `~/.ssh/id_ed25519` if missing, enables systemd `ssh-agent.socket`, sets `SSH_AUTH_SOCK`, writes `~/.ssh/config` | **yes**: show the public key, user adds it at github.com/settings/keys, wait for confirmation, then `ssh -T git@github.com` must greet `artur-sorokolit` |
+| 3 | `steps/03-git.sh` | Global git identity (name Artur Sorokolit, branch main) | asks for commit email if not set |
+| 4 | `steps/04-dotfiles.sh` | Clones dotfiles to `~/dotfiles` and runs its `install.sh` (symlinks niri, kitty, matugen, kitty-wal) | password |
+| 5 | `steps/05-monitor.sh` | Picks the highest refresh rate at native resolution for each output and writes `~/.config/niri/cfg/display.kdl` | confirm the chosen mode |
+| 6 | `steps/06-kitty-colors.sh` | Generates kitty colors from the current Noctalia wallpaper (`kitty-wal`) | no |
+| 7 | `steps/07-storage-disk.sh` | **DESTRUCTIVE.** Formats a second disk as btrfs and mounts it at `~/storage` via fstab | **yes, always**: see below |
+
+### Step 7 rules (data loss risk)
+- Run `lsblk -o NAME,SIZE,MODEL,FSTYPE,LABEL,MOUNTPOINTS` and show the user what is on each disk.
+- Never pick the disk holding `/` or `/boot`. Never guess: the user must name the device
+  (e.g. `/dev/nvme1n1`) and explicitly confirm wiping it.
+- If the disk already has a btrfs filesystem labeled `storage`, skip formatting and only add the
+  fstab entry: run with `--no-format`.
+- Run: `steps/07-storage-disk.sh /dev/<disk> --yes` (only after the user confirmed that device in chat), or `--no-format`.
+
+## After all steps
+- `niri validate` must print "config is valid".
+- Ask the user to log out and back in (environment.d + fish changes, ssh-agent).
+- Verify with the user:
+  - **Mod+Q** opens kitty, **Mod+F** opens the launcher.
+  - **Alt+Shift** switches Latin/Cyrillic, **Ctrl+Shift** switches Ukrainian/Russian.
+  - kitty has the cursor trail and blur.
+
+## What the setup contains (reference)
+- **kitty**: style from ilyamiro/imperative-dots: cursor trail, blur, 12px padding, no decorations,
+  JetBrainsMono Nerd Font. Colors come from the wallpaper via matugen (`kitty-wal`). The Noctalia shell theme stays on its own built-in theme (Dracula). Noctalia's wallpaper theming is deliberately not used.
+- **niri keybinds**: Mod+Q / Mod+Return kitty, Mod+B Chrome, Mod+F launcher, Mod+Shift+M maximize
+  column, Mod+M maximize to edges, Alt+F4 close window, Ctrl+Shift+1/2/3 screenshot area/screen/window
+  (clipboard only).
+- **Windows** open maximized (`open-maximized true` in `cfg/rules.kdl`).
+- **Keyboard**: custom XKB keymap `~/.config/niri/xkb/layouts.xkb`, groups gb/ua/ru/gb. The 4th group
+  (a second gb) is how the keymap remembers that Russian was the last Cyrillic layout. Keep it. The layout
+  switches on key press because niri loads keymaps in text format v1, which has no `lockOnRelease`.
+- **Disk**: second NVMe → btrfs, label `storage`, `compress=zstd:1,noatime,nofail`, at `~/storage`.
+
+## Changing things later
+Configs are symlinked from `~/dotfiles`. Edit, then `cd ~/dotfiles && git commit -am ... && git push`.
