@@ -30,6 +30,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 | 6 | `steps/06-kitty-colors.sh` | Generates kitty colors from the current Noctalia wallpaper (`kitty-wal`) | no |
 | 8 | `steps/08-cooler-display.sh` | Thermalright Assassin X 120R Digital (USB 0416:8001): installs trcc-linux from its GitHub release (checksum-verified), user service `trcc.service` shows CPU temp | password |
 | 9 | `steps/09-niri-glass.sh` | Optional: builds zaroutt/Niri-glass (niri 26.04 + liquid glass) and adds a "Niri (Liquid Glass)" SDDM session that reads `~/.config/niri/glass.kdl` | password; ask the user first if they want it |
+| 10 | `steps/10-no-sleep.sh` | Never sleep: masks sleep/suspend/hibernate targets, `AllowSuspend=no`, logind `IdleAction=ignore` | password |
 | 7 | `steps/07-storage-disk.sh` | **DESTRUCTIVE.** Formats a second disk as btrfs and mounts it at `~/storage` via fstab | **yes, always**: see below |
 
 ### Step 7 rules (data loss risk)
