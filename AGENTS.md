@@ -14,7 +14,7 @@ never ask them to type a password into the chat.
   (HTTPS fallback before SSH works: `https://github.com/artur-sorokolit/dotfiles.git`).
 
 ## Before you start
-If `TODO.md` exists, read it first and tell the user what's still open. If the repos are not on GitHub
+If `TODO.md` exists, read it first and tell the user what's still open. (Both repos are on GitHub.) If a repo is ever missing on GitHub
 yet, the user must create them (empty, public) at https://github.com/new, then run `./publish.sh`.
 You cannot create GitHub repos: there's no `gh` CLI or token.
 
