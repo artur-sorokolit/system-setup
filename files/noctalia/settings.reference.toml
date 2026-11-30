@@ -1,0 +1,22 @@
+# Reference copy of the Noctalia settings that matter (from ~/.local/state/noctalia/settings.toml).
+# Noctalia owns that file and rewrites it, so don't copy this over it: set these in Noctalia Settings,
+# then compare. Wallpaper paths and lockscreen widget geometry are left out on purpose.
+
+[bar.default]
+background_opacity = 0.7999999821186066
+end = [ "widget", "keyboard_layout", "control-center" ]
+padding = 16
+start = [ "session", "wallpaper", "workspaces" ]
+widget_spacing = 8
+
+[plugins]
+enabled = [ "yuuto/arch-updater", "noctalia/bitwarden" ]
+
+[shell.launcher]
+default_view = "all"
+
+[theme]
+builtin = "Dracula"
+
+[widget.widget]
+type = "yuuto/arch-updater:widget"

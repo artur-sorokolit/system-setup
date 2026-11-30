@@ -33,6 +33,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 | 10 | `steps/10-no-sleep.sh` | Never sleep: masks sleep/suspend/hibernate targets, `AllowSuspend=no`, logind `IdleAction=ignore` | password |
 | 11 | `steps/11-sddm-theme.sh` | Limine-style SDDM theme: where-is-my-sddm-theme (vendored in `files/sddm/`, MIT), black + JetBrains Mono, session list shown, remembers last session | password |
 | 12 | `steps/12-mobo-sensors.sh` | Loads `nct6775` at boot if the board is in its ASUS list (fans/voltages in `sensors`) | password |
+| 13 | `steps/13-noctalia.sh` | Checks Noctalia: plugins **Arch Updater** (`yuuto/arch-updater`, community) + **Bitwarden** (official), Arch Updater widget on the bar, bar opacity ~0.8. Lists what's missing | **yes**: Noctalia has no CLI to install plugins. Tell the user the clicks the script prints, wait, re-run until it passes |
 | 7 | `steps/07-storage-disk.sh` | **DESTRUCTIVE.** Formats a second disk as btrfs and mounts it at `~/storage` via fstab | **yes, always**: see below |
 
 ### Step 7 rules (data loss risk)
@@ -72,6 +73,11 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
   vulkan-radeon (+lib32), amd-ucode, linux-firmware. Nothing extra to download. Hardware of the
   original machine: Ryzen 5 5600, ASUS TUF GAMING B550-PLUS WIFI II, Radeon RX Vega 64,
   Realtek RTL8125 2.5GbE + RTL8852BE Wi-Fi.
+
+- **Noctalia**: theme Dracula (built-in), bar background opacity 0.8, bar layout and plugins in
+  `files/noctalia/settings.reference.toml`. Noctalia owns `~/.local/state/noctalia/settings.toml` and
+  rewrites it, so never copy the reference over it: compare only. Arch Updater: Flatpak check off
+  (flatpak not installed), AUR via paru.
 
 ## Changing things later
 After changing anything on the machine, update this file and the matching step script, then run
