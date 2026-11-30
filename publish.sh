@@ -5,7 +5,7 @@
 #   https://github.com/new  ->  "system-setup"  (public)
 set -uo pipefail
 export SSH_AUTH_SOCK=${SSH_AUTH_SOCK:-$XDG_RUNTIME_DIR/ssh-agent.socket}
-ssh -T git@github.com 2>&1 | grep -q 'successfully authenticated' \
+[[ "$(ssh -T git@github.com 2>&1)" == *'successfully authenticated'* ]] \
   || { echo "GitHub SSH not working; run steps/02-ssh.sh first"; exit 1; }
 rc=0
 for repo in dotfiles system-setup; do

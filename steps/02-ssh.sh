@@ -19,7 +19,7 @@ grep -q SSH_AUTH_SOCK $f || printf '\n# ssh-agent (systemd user socket)\nset -gx
 export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
 ssh-add ~/.ssh/id_ed25519 2>/dev/null || true
 grep -q '^github.com ' ~/.ssh/known_hosts 2>/dev/null || ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
-if ssh -T git@github.com 2>&1 | grep -q 'successfully authenticated'; then
+if [[ "$(ssh -T git@github.com 2>&1)" == *'successfully authenticated'* ]]; then
   echo "GitHub SSH OK"
 else
   echo; echo "Add this key at https://github.com/settings/keys :"; echo
