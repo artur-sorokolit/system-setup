@@ -1,0 +1,39 @@
+[General]
+# Limine-style: black screen, monospace text, one accent colour (from kitty's matugen palette).
+passwordCharacter=•
+passwordMask=true
+passwordInputWidth=0.35
+passwordInputBackground=#120d0a
+passwordInputRadius=10
+passwordInputBorderWidth=2
+passwordInputBorderColor=#5c4032
+passwordInputCursorVisible=true
+passwordFontSize=36
+passwordCursorColor=#ffb690
+passwordTextColor=#f0dfd8
+passwordAllowEmpty=false
+
+wrongPasswordBorderRadius=10
+wrongPasswordBorderColor=#ffb4ab
+
+cursorBlinkAnimation=true
+
+# Session list visible so "Niri" / "Niri (Liquid Glass)" is easy to pick.
+showSessionsByDefault=true
+sessionsFontSize=16
+
+showUsersByDefault=true
+usersFontSize=28
+showUserRealNameByDefault=true
+
+background=
+backgroundFill=#000000
+backgroundFillMode=aspect
+blurRadius=0
+
+basicTextColor=#f0dfd8
+hideCursor=false
+
+font=JetBrainsMono Nerd Font
+helpFont=JetBrainsMono Nerd Font
+helpFontSize=12

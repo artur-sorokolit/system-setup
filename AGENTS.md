@@ -31,6 +31,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 | 8 | `steps/08-cooler-display.sh` | Thermalright Assassin X 120R Digital (USB 0416:8001): installs trcc-linux from its GitHub release (checksum-verified), user service `trcc.service` shows CPU temp | password |
 | 9 | `steps/09-niri-glass.sh` | Optional: builds zaroutt/Niri-glass (niri 26.04 + liquid glass) and adds a "Niri (Liquid Glass)" SDDM session that reads `~/.config/niri/glass.kdl` | password; ask the user first if they want it |
 | 10 | `steps/10-no-sleep.sh` | Never sleep: masks sleep/suspend/hibernate targets, `AllowSuspend=no`, logind `IdleAction=ignore` | password |
+| 11 | `steps/11-sddm-theme.sh` | Limine-style SDDM theme: where-is-my-sddm-theme (vendored in `files/sddm/`, MIT), black + JetBrains Mono, session list shown, remembers last session | password |
 | 7 | `steps/07-storage-disk.sh` | **DESTRUCTIVE.** Formats a second disk as btrfs and mounts it at `~/storage` via fstab | **yes, always**: see below |
 
 ### Step 7 rules (data loss risk)
@@ -45,7 +46,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 - `niri validate` must print "config is valid".
 - Ask the user to log out and back in (environment.d + fish changes, ssh-agent).
 - Verify with the user:
-  - **Mod+Q** opens kitty, **Mod+F** opens the launcher.
+  - **Mod+Q** opens kitty, **Mod+D** opens the launcher, **Mod+F** maximizes the column.
   - **Alt+Shift** switches Latin/Cyrillic, **Ctrl+Shift** switches Ukrainian/Russian.
   - kitty has the cursor trail and blur.
 
