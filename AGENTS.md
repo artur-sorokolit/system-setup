@@ -28,6 +28,8 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 | 4 | `steps/04-dotfiles.sh` | Clones dotfiles to `~/dotfiles` and runs its `install.sh` (symlinks niri, kitty, matugen, kitty-wal) | password |
 | 5 | `steps/05-monitor.sh` | Picks the highest refresh rate at native resolution for each output and writes `~/.config/niri/cfg/display.kdl` | confirm the chosen mode |
 | 6 | `steps/06-kitty-colors.sh` | Generates kitty colors from the current Noctalia wallpaper (`kitty-wal`) | no |
+| 8 | `steps/08-cooler-display.sh` | Thermalright Assassin X 120R Digital (USB 0416:8001): installs trcc-linux from its GitHub release (checksum-verified), user service `trcc.service` shows CPU temp | password |
+| 9 | `steps/09-niri-glass.sh` | Optional: builds zaroutt/Niri-glass (niri 26.04 + liquid glass) and adds a "Niri (Liquid Glass)" SDDM session that reads `~/.config/niri/glass.kdl` | password; ask the user first if they want it |
 | 7 | `steps/07-storage-disk.sh` | **DESTRUCTIVE.** Formats a second disk as btrfs and mounts it at `~/storage` via fstab | **yes, always**: see below |
 
 ### Step 7 rules (data loss risk)
@@ -49,7 +51,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 ## What the setup contains (reference)
 - **kitty**: style from ilyamiro/imperative-dots: cursor trail, blur, 12px padding, no decorations,
   JetBrainsMono Nerd Font. Colors come from the wallpaper via matugen (`kitty-wal`). The Noctalia shell theme stays on its own built-in theme (Dracula). Noctalia's wallpaper theming is deliberately not used.
-- **niri keybinds**: Mod+Q / Mod+Return kitty, Mod+B Chrome, Mod+F launcher, Mod+Shift+M maximize
+- **niri keybinds**: Mod+Q / Mod+Return kitty, Mod+B Chrome, Mod+D launcher, Mod+F maximize
   column, Mod+M maximize to edges, Alt+F4 close window, Ctrl+Shift+1/2/3 screenshot area/screen/window
   (clipboard only).
 - **Windows** open maximized (`open-maximized true` in `cfg/rules.kdl`).
@@ -57,6 +59,11 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
   (a second gb) is how the keymap remembers that Russian was the last Cyrillic layout. Keep it. The layout
   switches on key press because niri loads keymaps in text format v1, which has no `lockOnRelease`.
 - **Disk**: second NVMe → btrfs, label `storage`, `compress=zstd:1,noatime,nofail`, at `~/storage`.
+
+- **Liquid glass**: separate session "Niri (Liquid Glass)" (niri-glass binary) loading `glass.kdl` via
+  NIRI_CONFIG. Never put `liquid-glass` blocks in `config.kdl` or `cfg/*`: plain niri can't parse them.
+- **Cooler display**: `trcc.service` (user) runs `trcc daemon`. Any `trcc` CLI call auto-spawns a daemon
+  if none is running, which blocks the service. Fix with `trcc kill && systemctl --user restart trcc`.
 
 ## Changing things later
 After changing anything on the machine, update this file and the matching step script, then run

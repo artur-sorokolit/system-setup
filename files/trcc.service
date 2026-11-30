@@ -1,0 +1,11 @@
+[Unit]
+Description=TRCC daemon - Thermalright cooler display (CPU temp)
+After=default.target
+
+[Service]
+ExecStart=/usr/bin/trcc daemon
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
