@@ -54,7 +54,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 - **kitty**: style from ilyamiro/imperative-dots: cursor trail, blur, 12px padding, no decorations,
   JetBrainsMono Nerd Font. Colors come from the wallpaper via matugen (`kitty-wal`). The Noctalia shell theme stays on its own built-in theme (Dracula). Noctalia's wallpaper theming is deliberately not used.
 - **niri keybinds**: Mod+Q / Mod+Return kitty, Mod+B Chrome, Mod+D launcher, Mod+F maximize
-  column, Mod+M maximize to edges, Alt+F4 close window, Ctrl+Shift+1/2/3 screenshot area/screen/window
+  column, Mod+M maximize to edges, Alt+F4 close window, Mod+Shift+1/2/3 screenshot area/screen/window
   (clipboard only).
 - **Windows** open maximized (`open-maximized true` in `cfg/rules.kdl`).
 - **Keyboard**: custom XKB keymap `~/.config/niri/xkb/layouts.xkb`, groups gb/ua/ru/gb. The 4th group
