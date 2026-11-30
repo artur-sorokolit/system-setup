@@ -22,7 +22,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 
 | # | Script | What it does | Needs user? |
 |---|--------|--------------|-------------|
-| 1 | `steps/01-packages.sh` | Installs kitty, matugen, JetBrainsMono Nerd font, git, google-chrome | password |
+| 1 | `steps/01-packages.sh` | Installs kitty, matugen, JetBrainsMono Nerd font, git, Zed editor (`zeditor`, fish `zed`), google-chrome | password |
 | 2 | `steps/02-ssh.sh` | Creates `~/.ssh/id_ed25519` if missing, enables systemd `ssh-agent.socket`, sets `SSH_AUTH_SOCK`, writes `~/.ssh/config` | **yes**: show the public key, user adds it at github.com/settings/keys, wait for confirmation, then `ssh -T git@github.com` must greet `artur-sorokolit` |
 | 3 | `steps/03-git.sh` | Global git identity (name Artur Sorokolit, branch main) | asks for commit email if not set |
 | 4 | `steps/04-dotfiles.sh` | Clones dotfiles to `~/dotfiles` and runs its `install.sh` (symlinks niri, kitty, matugen, kitty-wal) | password |
