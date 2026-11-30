@@ -21,7 +21,7 @@ printf '[Desktop Entry]\nName=Niri (Liquid Glass)\nComment=Niri with liquid-glas
 mkdir -p ~/.local/share/systemd/user
 sed -e 's|^ExecStart=niri --session|ExecStart=/usr/local/bin/niri-glass --session|' \
     -e 's|^Description=.*|Description=Niri (Liquid Glass) - scrollable-tiling Wayland compositor|' \
-    -e 's|^\[Service\]|[Service]\nEnvironment=NIRI_CONFIG=%h/.config/niri/glass.kdl|' \
+    -e 's|^\[Service\]|[Service]\nEnvironment=NIRI_CONFIG=%h/.config/niri/glass.kdl\nEnvironment=RUST_LOG=niri=info,niri::render_helpers::background_effect=error|' \
     /usr/lib/systemd/user/niri.service > ~/.local/share/systemd/user/niri-glass.service
 systemctl --user daemon-reload
 echo "Log out and pick 'Niri (Liquid Glass)' in SDDM."
