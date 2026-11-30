@@ -27,7 +27,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 | 3 | `steps/03-git.sh` | Global git identity (name Artur Sorokolit, branch main) | asks for commit email if not set |
 | 4 | `steps/04-dotfiles.sh` | Clones dotfiles to `~/dotfiles` and runs its `install.sh` (symlinks niri, kitty, matugen, kitty-wal) | password |
 | 5 | `steps/05-monitor.sh` | Picks the highest refresh rate at native resolution for each output and writes `~/.config/niri/cfg/display.kdl` | confirm the chosen mode |
-| 6 | `steps/06-kitty-colors.sh` | Generates kitty colors from the current Noctalia wallpaper (`kitty-wal`) | no |
+| 6 | `steps/06-kitty-colors.sh` | Generates kitty colors from the current wallpaper (`kitty-wal`) and sets the Noctalia hook "On Wallpaper Changed" to run it automatically | no |
 | 8 | `steps/08-cooler-display.sh` | Thermalright Assassin X 120R Digital (USB 0416:8001): installs trcc-linux from its GitHub release (checksum-verified), user service `trcc.service` shows CPU temp | password |
 | 9 | `steps/09-niri-glass.sh` | Optional: builds zaroutt/Niri-glass (niri 26.04 + liquid glass) and adds a "Niri (Liquid Glass)" SDDM session that reads `~/.config/niri/glass.kdl` | password; ask the user first if they want it |
 | 10 | `steps/10-no-sleep.sh` | Never sleep: masks sleep/suspend/hibernate targets, `AllowSuspend=no`, logind `IdleAction=ignore` | password |
@@ -54,7 +54,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 
 ## What the setup contains (reference)
 - **kitty**: style from ilyamiro/imperative-dots: cursor trail, blur, 12px padding, no decorations,
-  JetBrainsMono Nerd Font. Colors come from the wallpaper via matugen (`kitty-wal`). The Noctalia shell theme stays on its own built-in theme (Dracula). Noctalia's wallpaper theming is deliberately not used.
+  JetBrainsMono Nerd Font. Colors come from the wallpaper via matugen (`kitty-wal`), re-run automatically by the Noctalia `hooks.wallpaper_changed` hook. The Noctalia shell theme stays on its own built-in theme (Dracula). Noctalia's wallpaper theming is deliberately not used.
 - **niri keybinds**: Mod+Q / Mod+Return kitty, Mod+B Chrome, Mod+D launcher, Mod+F maximize
   column, Mod+M maximize to edges, Alt+F4 close window, Mod+Shift+1/2/3 screenshot area/screen/window
   (clipboard only).
