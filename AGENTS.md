@@ -13,6 +13,11 @@ never ask them to type a password into the chat.
 - Dotfiles live in a separate repo: `git@github.com:artur-sorokolit/dotfiles.git`
   (HTTPS fallback before SSH works: `https://github.com/artur-sorokolit/dotfiles.git`).
 
+## Before you start
+If `TODO.md` exists, read it first and tell the user what's still open. If the repos are not on GitHub
+yet, the user must create them (empty, public) at https://github.com/new, then run `./publish.sh`.
+You cannot create GitHub repos: there's no `gh` CLI or token.
+
 ## Steps
 
 | # | Script | What it does | Needs user? |
@@ -54,4 +59,6 @@ never ask them to type a password into the chat.
 - **Disk**: second NVMe → btrfs, label `storage`, `compress=zstd:1,noatime,nofail`, at `~/storage`.
 
 ## Changing things later
+After changing anything on the machine, update this file and the matching step script, then run
+`./publish.sh`.
 Configs are symlinked from `~/dotfiles`. Edit, then `cd ~/dotfiles && git commit -am ... && git push`.

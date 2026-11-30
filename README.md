@@ -14,4 +14,6 @@ cd ~/system-setup
 ./setup.sh 07 /dev/nvme1n1   # optional, WIPES that disk and mounts it at ~/storage
 ```
 
+Not on GitHub yet? See [TODO.md](TODO.md), then run `./publish.sh`.
+
 Configs themselves live in [dotfiles](https://github.com/artur-sorokolit/dotfiles).
