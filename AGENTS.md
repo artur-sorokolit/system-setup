@@ -32,6 +32,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 | 9 | `steps/09-niri-glass.sh` | Optional: builds zaroutt/Niri-glass (niri 26.04 + liquid glass) and adds a "Niri (Liquid Glass)" SDDM session that reads `~/.config/niri/glass.kdl` | password; ask the user first if they want it |
 | 10 | `steps/10-no-sleep.sh` | Never sleep: masks sleep/suspend/hibernate targets, `AllowSuspend=no`, logind `IdleAction=ignore` | password |
 | 11 | `steps/11-sddm-theme.sh` | Limine-style SDDM theme: where-is-my-sddm-theme (vendored in `files/sddm/`, MIT), black + JetBrains Mono, session list shown, remembers last session | password |
+| 12 | `steps/12-mobo-sensors.sh` | Loads `nct6775` at boot if the board is in its ASUS list (fans/voltages in `sensors`) | password |
 | 7 | `steps/07-storage-disk.sh` | **DESTRUCTIVE.** Formats a second disk as btrfs and mounts it at `~/storage` via fstab | **yes, always**: see below |
 
 ### Step 7 rules (data loss risk)
@@ -66,6 +67,11 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
   NIRI_CONFIG. Never put `liquid-glass` blocks in `config.kdl` or `cfg/*`: plain niri can't parse them.
 - **Cooler display**: `trcc.service` (user) runs `trcc daemon`. Any `trcc` CLI call auto-spawns a daemon
   if none is running, which blocks the service. Fix with `trcc kill && systemctl --user restart trcc`.
+
+- **Drivers**: all hardware uses in-kernel drivers; CachyOS `chwd` profile `amd` installs mesa,
+  vulkan-radeon (+lib32), amd-ucode, linux-firmware. Nothing extra to download. Hardware of the
+  original machine: Ryzen 5 5600, ASUS TUF GAMING B550-PLUS WIFI II, Radeon RX Vega 64,
+  Realtek RTL8125 2.5GbE + RTL8852BE Wi-Fi.
 
 ## Changing things later
 After changing anything on the machine, update this file and the matching step script, then run
