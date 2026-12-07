@@ -5,6 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 S=~/.local/state/noctalia/settings.toml
 pacman -Q pacman-contrib &>/dev/null || pkexec pacman -S --needed --noconfirm pacman-contrib
+# No popup on keyboard layout switch (scriptable, Noctalia must be running).
+noctalia msg config-set osd.kinds.keyboard_layout false >/dev/null || echo "Noctalia not running: re-run this step after login to turn off the layout popup."
 missing=()
 grep -q '"yuuto/arch-updater"' "$S" 2>/dev/null || missing+=("plugin Arch Updater (Settings > Plugins > Community > Arch Updater > Install)")
 grep -q '"noctalia/bitwarden"' "$S" 2>/dev/null || missing+=("plugin Bitwarden (Settings > Plugins > Official > Bitwarden > Install)")

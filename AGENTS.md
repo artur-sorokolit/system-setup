@@ -77,7 +77,8 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 - **Noctalia**: theme Dracula (built-in), bar background opacity 0.8, bar layout and plugins in
   `files/noctalia/settings.reference.toml`. Noctalia owns `~/.local/state/noctalia/settings.toml` and
   rewrites it, so never copy the reference over it: compare only. Arch Updater: Flatpak check off
-  (flatpak not installed), AUR via paru.
+  (flatpak not installed), AUR via paru. Keyboard layout popup (OSD) off:
+  `osd.kinds.keyboard_layout = false`, set by step 13 with `noctalia msg config-set`.
 
 ## Changing things later
 After changing anything on the machine, update this file and the matching step script, then run
