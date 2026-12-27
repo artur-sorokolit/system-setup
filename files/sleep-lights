@@ -1,0 +1,30 @@
+#!/bin/bash
+# systemd system-sleep hook: cooler LEDs off before suspend, back on after resume.
+# Installed to /usr/lib/systemd/system-sleep/sleep-lights by files/manual-sleep.sh.
+# Motherboard ARGB: BIOS "LED lighting in sleep state" = Off. GPU LEDs lose power in S3.
+USER_NAME=artur
+UID_NUM=$(id -u "$USER_NAME")
+trcc_user() {
+    # Talk to the user's running trcc daemon (socket in /run/user/<uid>); never start a new one.
+    [ -S "/run/user/$UID_NUM/trcc.sock" ] || return 1
+    timeout 10 runuser -u "$USER_NAME" -- env XDG_RUNTIME_DIR="/run/user/$UID_NUM" \
+        trcc led toggle 0416:8001 "$1" >/dev/null 2>&1
+}
+case "$1/$2" in
+    pre/suspend)
+        trcc_user off
+        sleep 0.5
+        ;;
+    post/suspend)
+        # USB may re-enumerate after wake; give it a moment, restart the daemon if it doesn't answer.
+        sleep 2
+        if ! trcc_user on; then
+            runuser -u "$USER_NAME" -- env XDG_RUNTIME_DIR="/run/user/$UID_NUM" \
+                DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$UID_NUM/bus" \
+                systemctl --user restart trcc.service
+            sleep 3
+            trcc_user on
+        fi
+        ;;
+esac
+exit 0
