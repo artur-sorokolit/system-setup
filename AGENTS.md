@@ -34,6 +34,7 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 | 11 | `steps/11-sddm-theme.sh` | Limine-style SDDM theme: where-is-my-sddm-theme (vendored in `files/sddm/`, MIT), black + JetBrains Mono, session list shown, remembers last session | password |
 | 12 | `steps/12-mobo-sensors.sh` | Loads `nct6775` at boot if the board is in its ASUS list (fans/voltages in `sensors`) | password |
 | 13 | `steps/13-noctalia.sh` | Checks Noctalia: plugins **Arch Updater** (`yuuto/arch-updater`, community) + **Bitwarden** (official), Arch Updater widget on the bar, bar opacity ~0.8. Lists what's missing | **yes**: Noctalia has no CLI to install plugins. Tell the user the clicks the script prints, wait, re-run until it passes |
+| 14 | `steps/14-cursors.sh` | Noctalia plugin **Cursor** (`vn1k/cursor`, community) with a bar button, 24 Dota 2 cursor themes + Warcraft III in `~/.local/share/icons`, `win2xcur` (AUR) for previews | password; Noctalia must be running; the user picks the theme in the panel |
 | 7 | `steps/07-storage-disk.sh` | **DESTRUCTIVE.** Formats a second disk as btrfs and mounts it at `~/storage` via fstab | **yes, always**: see below |
 
 ### Step 7 rules (data loss risk)
@@ -80,6 +81,9 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
   rewrites it, so never copy the reference over it: compare only. Arch Updater: Flatpak check off
   (flatpak not installed), AUR via paru. Keyboard layout popup (OSD) off:
   `osd.kinds.keyboard_layout = false`, set by step 13 with `noctalia msg config-set`.
+
+- **Cursors**: chosen in the Noctalia Cursor panel. Its first Apply appends `include "cursor.kdl"` to niri's
+  `config.kdl`; that file overrides the `cursor` block in `cfg/misc.kdl`.
 
 ## Changing things later
 After changing anything on the machine, update this file and the matching step script, then run

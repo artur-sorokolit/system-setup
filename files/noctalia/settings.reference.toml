@@ -4,19 +4,22 @@
 
 [bar.default]
 background_opacity = 0.7999999821186066
-end = [ "widget", "keyboard_layout", "control-center" ]
+end = [ "widget", "cursor", "keyboard_layout", "control-center" ]
 padding = 16
 start = [ "session", "wallpaper", "workspaces" ]
 widget_spacing = 8
 
 [plugins]
-enabled = [ "yuuto/arch-updater", "noctalia/bitwarden" ]
+enabled = [ "yuuto/arch-updater", "noctalia/bitwarden", "vn1k/cursor" ]
 
 [shell.launcher]
 default_view = "all"
 
 [theme]
 builtin = "Dracula"
+
+[widget.cursor]
+type = "vn1k/cursor:widget"
 
 [widget.widget]
 type = "yuuto/arch-updater:widget"
