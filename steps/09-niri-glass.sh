@@ -11,6 +11,12 @@ cd $S/Niri-glass
 for f in src/render_helpers/liquid_glass.rs src/render_helpers/shaders/clipped_surface.frag src/render_helpers/background_effect.rs \
          src/render_helpers/framebuffer_effect.rs src/render_helpers/xray.rs src/render_helpers/shaders/mod.rs \
          src/render_helpers/mod.rs niri-config/src/appearance.rs; do cp $f $S/niri-glass-src/$f; done
+# libdisplay-info 0.4 support, same fix as upstream niri PR #4916. Drop it once the niri rev above includes it.
+grep -q 'libdisplay-info-rs' $S/niri-glass-src/Cargo.toml || cat >> $S/niri-glass-src/Cargo.toml <<'EOF'
+
+[patch.crates-io]
+libdisplay-info = { git = "https://github.com/PolyMeilex/libdisplay-info-rs", rev = "a2890463af474e4ec3f0037d54d53caba2b9f38b" }
+EOF
 (cd $S/niri-glass-src && cargo build --release)
 $S/niri-glass-src/target/release/niri validate -c ~/.config/niri/glass.kdl
 pkexec bash -c "

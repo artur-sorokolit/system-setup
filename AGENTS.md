@@ -65,7 +65,8 @@ You cannot create GitHub repos: there's no `gh` CLI or token.
 - **Disk**: second NVMe → btrfs, label `storage`, `compress=zstd:1,noatime,nofail`, at `~/storage`.
 
 - **Liquid glass**: separate session "Niri (Liquid Glass)" (niri-glass binary) loading `glass.kdl` via
-  NIRI_CONFIG. Never put `liquid-glass` blocks in `config.kdl` or `cfg/*`: plain niri can't parse them.
+  NIRI_CONFIG. Built by hand, so a system update can break it (libdisplay-info 0.4 did): check
+  `ldd /usr/local/bin/niri-glass`, then re-run step 9. Never put `liquid-glass` blocks in `config.kdl` or `cfg/*`: plain niri can't parse them.
 - **Cooler display**: `trcc.service` (user) runs `trcc daemon`. Any `trcc` CLI call auto-spawns a daemon
   if none is running, which blocks the service. Fix with `trcc kill && systemctl --user restart trcc`.
 
